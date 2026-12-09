@@ -10970,3 +10970,42 @@ section.resume-section .resume-section-content {
     padding-bottom: 5rem;
   }
 }
+
+/* Pistachio résumé theme */
+:root {
+  --pistachio: #cbdba8;
+  --olive: #3b5726;
+  --olive-dark: #283d1b;
+  --bs-link-color: var(--olive);
+  --bs-link-hover-color: var(--olive-dark);
+}
+
+#sideNav {
+  --bs-navbar-brand-color: var(--olive);
+  --bs-navbar-brand-hover-color: var(--olive-dark);
+  --bs-navbar-color: var(--olive);
+  --bs-navbar-hover-color: var(--olive-dark);
+  --bs-navbar-active-color: var(--olive-dark);
+  --bs-navbar-toggler-border-color: var(--olive);
+}
+
+#sideNav.bg-primary {
+  background-color: var(--pistachio) !important;
+}
+
+#sideNav .navbar-toggler-icon {
+  filter: brightness(0);
+}
+
+#sideNav .nav-link:is(:hover, :focus-visible, .active) {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.resume-section .text-primary {
+  color: var(--olive) !important;
+}
+
+.social-icons .social-icon:hover {
+  background-color: var(--olive);
+}
