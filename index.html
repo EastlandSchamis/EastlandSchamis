@@ -265,6 +265,36 @@
         </div>
     </div>
 </article>
+        <!-- Flint water risk mapping project -->
+<article class="mt-5">
+    <h3 class="mb-0">Mapping Water Risk Criteria in Flint, Michigan</h3>
+    <div class="subheading mb-3">ArcGIS Pro · Spatial Analysis</div>
+    <p>
+        I used ArcGIS Pro to find areas in Flint that met three proximity
+        criteria. I converted Michigan Toxics Release Inventory facility
+        coordinates into points, selected facilities with a water pollution
+        value above 10,000, and filtered the service line data to keep only
+        lead lines. I created 0.3-mile buffers around the selected facilities
+        and rivers, and 0.2-mile buffers around lead service lines. Then I
+        intersected the three buffer layers and clipped the overlap to Flint’s
+        ward boundaries.
+    </p>
+
+    <figure class="mt-3 mb-0" style="max-width: 640px;">
+        <a href="assets/img/flint-water-risk.png"
+           aria-label="Open the full-size Flint water risk map">
+            <img class="img-fluid border"
+                 src="assets/img/flint-water-risk.png"
+                 width="1026"
+                 height="1228"
+                 loading="lazy"
+                 alt="Map of Flint’s wards with areas meeting all three proximity criteria highlighted in red." />
+        </a>
+        <figcaption class="small mt-2">
+            Areas where all three proximity buffers overlap within Flint’s ward boundaries.
+        </figcaption>
+    </figure>
+</article>
     </div>
                 </div>
 </section>
