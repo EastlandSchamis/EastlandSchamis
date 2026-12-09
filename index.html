@@ -145,6 +145,32 @@
         scroll-margin-top: 3.5rem;
     }
 </style>
+        <style>
+    body#page-top {
+        background-color: #faf8f0;
+    }
+
+    section#about {
+        --about-gutter: 1rem;
+        max-width: none;
+        padding-inline: var(--about-gutter);
+    }
+
+    #about .portfolio-wave {
+        display: block;
+        width: calc(100% + 2 * var(--about-gutter));
+        max-width: none;
+        height: clamp(5rem, 12vw, 10rem);
+        margin-inline: calc(-1 * var(--about-gutter));
+        margin-bottom: clamp(1.5rem, 4vw, 3.5rem);
+    }
+
+    @media (min-width: 992px) {
+        section#about {
+            --about-gutter: 3rem;
+        }
+    }
+</style>
     </head>
     <body id="page-top">
         <!-- Navigation-->
