@@ -514,5 +514,28 @@
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <!-- Core theme JS-->
         <script src="js/scripts.js"></script>
+        <script>
+    const portfolioMenu = document.getElementById("sideNav");
+
+    portfolioMenu.querySelectorAll('a[href^="#"]').forEach((link) => {
+        link.addEventListener("click", (event) => {
+            event.preventDefault();
+            const destination = link.getAttribute("href");
+            const drawer = bootstrap.Offcanvas.getOrCreateInstance(portfolioMenu);
+
+            if (!portfolioMenu.classList.contains("show")) {
+                window.location.hash = destination;
+                return;
+            }
+
+            portfolioMenu.addEventListener("hidden.bs.offcanvas", () => {
+                window.location.hash = destination;
+                document.querySelector(destination)?.scrollIntoView();
+            }, { once: true });
+
+            drawer.hide();
+        });
+    });
+</script>
     </body>
 </html>
