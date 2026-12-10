@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Walking Access to Frankford Transit Center</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <style>
+        body { padding: 0; background: #f7f4eb; }
+        main { max-width: 74rem; margin: auto; padding: clamp(1rem, 4vw, 3rem); }
+        h1 { font-size: clamp(2rem, 5vw, 4rem); }
+        #map { height: clamp(22rem, 62vh, 42rem); background: #ebe9df; }
+        .map-key { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+        .swatch { display: inline-block; width: .85rem; height: .85rem; margin-right: .35rem;
+                  border: 1px solid #384944; vertical-align: -.02rem; }
+        .near { background: #b83d27; }
+        .other { background: #4b83a5; }
+        .area { background: #a9c69f; }
+    </style>
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script defer src="js/frankford-map.js"></script>
+</head>
+<body>
+    <main>
+        <p><a href="index.html#projects">← Back to Projects</a></p>
+        <h1>Walking Access to Frankford Transit Center</h1>
+        <p>Choose an estimated walk time to see which potentially vacant parcels fall within reach of the station. Select a parcel for details.</p>
+        <fieldset id="cutoffs" class="mb-2" disabled>
+            <legend class="fs-6 fw-bold mb-1">Walk time to the station</legend>
+            <input type="radio" class="btn-check" name="cutoff" id="walk-5" value="5">
+            <label class="btn btn-outline-dark" for="walk-5">5 min</label>
+            <input type="radio" class="btn-check" name="cutoff" id="walk-10" value="10">
+            <label class="btn btn-outline-dark" for="walk-10">10 min</label>
+            <input type="radio" class="btn-check" name="cutoff" id="walk-15" value="15" checked>
+            <label class="btn btn-outline-dark" for="walk-15">15 min</label>
+        </fieldset>
+        <p id="map-count" class="fw-bold mb-2" role="status">Loading the map…</p>
+        <div id="map" class="border rounded" role="region" aria-label="Interactive map of Frankford"></div>
+        <ul class="map-key list-unstyled small mt-2">
+            <li><span class="swatch near"></span>Parcel within selected time</li>
+            <li><span class="swatch other"></span>Other potentially vacant parcel</li>
+            <li><span class="swatch area"></span>Estimated walk area</li>
+        </ul>
+        <p class="small mb-1">Each parcel is counted once, using a representative point inside its boundary. Walk times are estimated from the modeled station entrance. Parcel vacancy was not field-verified.</p>
+        <p class="small mb-0">Parcel indicators from OpenDataPhilly, 2026. Walk areas modeled in ArcGIS Pro Network Analyst using Esri ArcGIS Online routing.</p>
+    </main>
+</body>
+</html>
