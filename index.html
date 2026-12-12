@@ -327,6 +327,80 @@
 }
 
 </style>
+        <!-- Leaflet Interactive Map -->
+
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+        <style>
+
+.project-map-section {
+    margin-top: 3rem;
+    margin-bottom: 3rem;
+    width: 100%;
+}
+
+.project-map-title {
+    color: #3b5726;
+    font-family: "Instrument Serif", serif;
+    font-size: 3.5rem;
+    font-weight: 400;
+    text-transform: none;
+    margin-bottom: 0.5rem;
+}
+
+.project-map-description {
+    color: #566b42;
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+}
+
+#projectMap {
+    height: 450px;
+    width: 100%;
+    border-radius: 20px;
+    border: 2px solid #a4b49a;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(59,87,38,0.10);
+    z-index: 0;
+}
+
+.leaflet-popup-content-wrapper {
+    background: #f8f5ed;
+    color: #3b5726;
+    border-radius: 14px;
+}
+
+.leaflet-popup-tip {
+    background: #f8f5ed;
+}
+
+.leaflet-popup-content a {
+    color: #3b5726;
+    font-weight: 700;
+}
+
+.leaflet-popup-content img {
+    width: 100%;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 768px) {
+
+    #projectMap {
+        height: 350px;
+    }
+
+    .project-map-title {
+        font-size: 2.6rem;
+    }
+
+}
+
+</style>
     </head>
     <body id="page-top">
         <!-- Navigation-->
@@ -566,6 +640,22 @@
 
     </div>
 </div>
+        <!-- Interactive Project Directory -->
+
+<div class="project-map-section">
+
+    <h2 class="project-map-title">
+        Explore My Work
+    </h2>
+
+    <p class="project-map-description">
+        Explore my research and mapping projects
+        by geographic location.
+    </p>
+
+    <div id="projectMap"></div>
+
+</div>
         <div class="portfolio-links">
             <a class="portfolio-projects-link" href="projects.html">View projects</a>
             <a href="mailto:eastlandschamis@gmail.com">eastlandschamis@gmail.com</a>
@@ -630,6 +720,125 @@ function rotateProjects() {
 }
 
 setInterval(rotateProjects, 5000);
+
+</script>
+        <script>
+
+const projectMap = L.map('projectMap', {
+    scrollWheelZoom: false
+});
+
+L.tileLayer(
+    'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+    {
+        attribution:
+            '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        subdomains: 'abcd',
+        maxZoom: 19
+    }
+).addTo(projectMap);
+
+const projects = [
+
+    {
+        name: "Philadelphia, PA",
+        coordinates: [40.022, -75.077],
+        title: "Frankford Housing Site Analysis",
+        description: "Vacant land redevelopment and transit accessibility.",
+        image: "assets/img/frankford-vacant-property.png",
+        link: "projects.html#frankford"
+    },
+
+    {
+        name: "Chicago, IL",
+        coordinates: [41.8781, -87.6298],
+        title: "Homicide and Airbnb Density",
+        description: "Comparative spatial analysis of homicide and short-term rental activity.",
+        image: "assets/img/chicago-homicide-density.png",
+        link: "projects.html#chicago"
+    },
+
+    {
+        name: "Miami-Dade County, FL",
+        coordinates: [25.7617, -80.1918],
+        title: "Population Density",
+        description: "An examination of population density across geographic scales.",
+        image: "assets/img/miami-dade-density-block-groups.png",
+        link: "projects.html#miami"
+    },
+
+    {
+        name: "Flint, MI",
+        coordinates: [43.0125, -83.6875],
+        title: "Water Risk Analysis",
+        description: "Spatial analysis of potential environmental risk factors.",
+        image: "assets/img/flint-water-risk.png",
+        link: "projects.html#flint"
+    }
+
+];
+
+projects.forEach(project => {
+
+    const marker = L.circleMarker(
+        project.coordinates,
+        {
+            radius: 10,
+            fillColor: "#3b5726",
+            color: "#ffffff",
+            weight: 3,
+            opacity: 1,
+            fillOpacity: 0.95
+        }
+    ).addTo(projectMap);
+
+    marker.bindTooltip(project.name);
+
+    marker.bindPopup(`
+
+        <div style="width:190px;">
+
+            <img src="${project.image}"
+                 alt="${project.title}">
+
+            <strong style="font-size:16px;">
+                ${project.name}
+            </strong>
+
+            <p style="font-weight:bold;">
+                ${project.title}
+            </p>
+
+            <p>${project.description}</p>
+
+            <a href="${project.link}">
+                View Project →
+            </a>
+
+        </div>
+
+    `);
+
+    marker.on("mouseover", function() {
+        this.setRadius(14);
+        this.setStyle({
+            fillColor: "#8eae5d"
+        });
+    });
+
+    marker.on("mouseout", function() {
+        this.setRadius(10);
+        this.setStyle({
+            fillColor: "#3b5726"
+        });
+    });
+
+});
+
+projectMap.fitBounds(
+    projects.map(project => project.coordinates),
+    { padding: [40, 40] }
+);
 
 </script>
     </body>
