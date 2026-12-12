@@ -410,6 +410,45 @@
             contrast(90%);
 }
 </style>
+        <style>
+
+.map-legend {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 20px;
+    margin-bottom: 25px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 0.95rem;
+    color: #3b5726;
+    font-weight: 600;
+}
+
+.legend-dot {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    display: inline-block;
+    border: 2px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+}
+
+.interactive-dot {
+    background-color: #3b5726;
+}
+
+.static-dot {
+    background-color: #b48b48;
+}
+
+</style>
     </head>
     <body id="page-top">
         <!-- Navigation-->
@@ -663,7 +702,21 @@
     </p>
 
     <div id="projectMap"></div>
+<!-- Project Map Legend -->
 
+<div class="map-legend">
+
+    <div class="legend-item">
+        <span class="legend-dot interactive-dot"></span>
+        Interactive GIS
+    </div>
+
+    <div class="legend-item">
+        <span class="legend-dot static-dot"></span>
+        Static Cartography
+    </div>
+
+</div>
 </div>
         <div class="portfolio-links">
             <a class="portfolio-projects-link" href="projects.html">View projects</a>
@@ -791,7 +844,9 @@ projects.forEach(project => {
         project.coordinates,
         {
             radius: 10,
-            fillColor: "#3b5726",
+            fillColor: project.name === "Philadelphia, PA"
+    ? "#3b5726"
+    : "#b48b48",
             color: "#ffffff",
             weight: 3,
             opacity: 1,
@@ -818,9 +873,21 @@ projects.forEach(project => {
 
             <p>${project.description}</p>
 
-            <a href="${project.link}">
-                View Project →
-            </a>
+          <a href="${project.link}">
+    View Project →
+</a>
+
+${project.name === "Philadelphia, PA" ? `
+    <hr>
+
+    <a href="frankford-map.html"
+       style="color:#3b5726;
+              font-weight:bold;">
+
+        Launch Interactive Map ↗
+
+    </a>
+` : ""}
 
         </div>
 
@@ -835,9 +902,11 @@ projects.forEach(project => {
 
     marker.on("mouseout", function() {
         this.setRadius(10);
-        this.setStyle({
-            fillColor: "#3b5726"
-        });
+       this.setStyle({
+    fillColor: project.name === "Philadelphia, PA"
+        ? "#3b5726"
+        : "#b48b48"
+});
     });
 
 });
