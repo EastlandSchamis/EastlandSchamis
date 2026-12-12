@@ -332,6 +332,131 @@ h4[id] {
 }
 
 </style>
+        <style>
+
+/* Alternating project layouts */
+
+@media (min-width: 992px) {
+
+    #projects article {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 5%;
+        align-items: start;
+        align-content: start;
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+    }
+
+    /* Default text placement */
+
+    #projects article > *,
+    #projects article::before {
+        grid-column: 1;
+        min-width: 0;
+    }
+
+    /* Odd-numbered projects */
+
+    #projects article:nth-of-type(odd) > *,
+    #projects article:nth-of-type(odd)::before {
+        grid-column: 2;
+    }
+
+    /* Even-numbered project maps */
+
+    #projects article:nth-of-type(even) > figure,
+    #projects article:nth-of-type(even) > .row {
+        grid-column: 2;
+        grid-row: 1 / span 5;
+        align-self: center;
+    }
+
+    /* Odd-numbered project maps */
+
+    #projects article:nth-of-type(odd) > figure,
+    #projects article:nth-of-type(odd) > .row {
+        grid-column: 1;
+        grid-row: 1 / span 5;
+        align-self: center;
+    }
+
+    /* Frankford second map */
+
+    #projects #frankford > figure:nth-of-type(2) {
+        grid-column: 1;
+        grid-row: 6 / span 3;
+        align-self: center;
+        margin-top: 3rem !important;
+    }
+
+    /* Frankford map credits */
+
+    #projects #frankford > p.small {
+        grid-column: 1 / -1;
+        grid-row: 9;
+        margin-top: 2rem !important;
+    }
+
+    /* Stack paired maps vertically */
+
+    #projects article > .row > * {
+        width: 100%;
+        flex: 0 0 100%;
+    }
+
+    /* Project spacing */
+
+    #projects article h3 {
+        font-size: clamp(2rem, 3vw, 3.2rem);
+    }
+
+    #projects article p {
+        font-size: 1.05rem;
+        line-height: 1.85;
+    }
+
+    #projects article figure {
+        margin-bottom: 1.5rem;
+    }
+
+}
+
+/* Image formatting */
+
+#projects article figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* Map captions */
+
+#projects article figcaption {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: #566b42;
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+/* Mobile formatting */
+
+@media (max-width: 991px) {
+
+    #projects article {
+        display: block;
+    }
+
+    #projects article figure {
+        margin-top: 2rem;
+        margin-bottom: 2rem;
+    }
+
+}
+
+</style>
     </head>
     <body id="page-top">
         <!-- Navigation-->
