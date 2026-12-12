@@ -1141,6 +1141,102 @@ projectMap.fitBounds(
 
 <!-- Bootstrap core JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// Keep this file beside the six PNGs. Adjust the percentages to change the vertical crop.
+(() => {
+  const wave = document.querySelector('#about .portfolio-wave');
+  if (!wave || wave.closest('.place-banner')) return;
+  const folder = new URL('assets/img/', document.baseURI);
+  const photos = [
+    ['philadelphia', '56%'],
+    ['colorado', '52%'],
+    ['france', '37%'],
+    ['phoenixville', '54%'],
+    ['monaco', '48%'],
+    ['shutters', '65%']
+  ];
+  const style = document.createElement('style');
+  style.textContent = `
+    section#about {padding-top:0;align-items:flex-start}
+    #about .place-banner {
+      position:relative; isolation:isolate; overflow:hidden;
+      margin:0 calc(-1 * var(--about-gutter, 1rem)) clamp(1.5rem,3vw,3rem);
+      height:clamp(220px,24vw,360px); background:#efe5d4;
+    }
+    .place-banner img {
+      position:absolute; inset:0; width:100%; height:100%;
+      object-fit:cover; filter:saturate(.75); transition:opacity 3s ease-in-out;
+    }
+    .place-banner::after {
+      content:"";position:absolute;inset:0;background:rgba(239,229,212,.15);pointer-events:none;
+    }
+    #about .place-banner .portfolio-wave {
+      position:absolute;bottom:-1px;left:0;width:100%;height:clamp(44px,6vw,92px);
+      margin:0;z-index:1;pointer-events:none;
+    }
+    .place-banner button {
+      position:absolute;right:4%;top:14px;z-index:2;border:1px solid #fff9;
+      background:#283d1bdd;color:white;padding:7px 14px;font:600 13px system-ui;
+      cursor:pointer;border-radius:30px;
+    }
+    .place-banner button:focus-visible {outline:3px solid white;outline-offset:3px}
+    @media(prefers-reduced-motion:reduce){.place-banner img{transition:none}}
+  `;
+  document.head.append(style);
+  const box = document.createElement('div');
+  box.className = 'place-banner';
+  wave.before(box);
+  box.append(wave);
+  const base = document.createElementNS('http://www.w3.org/2000/svg','path');
+  base.setAttribute('fill','#efe5d4');
+  base.setAttribute('d','M0 38 C220 10 320 69 540 54 C726 40 826 24 1000 16 V110 H0 Z');
+  wave.prepend(base);
+  const button = document.createElement('button');
+  button.type = 'button';
+  box.append(button);
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = reduced.matches, current, index = -1, timer, version = 0;
+  function schedule() {
+    clearTimeout(timer);
+    if (!paused && !document.hidden) timer = setTimeout(advance,12000);
+  }
+  async function advance() {
+    const token = ++version;
+    for (let k=1;k<=photos.length;k++) {
+      const i = (index+k)%photos.length;
+      if (i === index) break;
+      const [name, crop] = photos[i];
+      const img = new Image();
+      img.alt = '';
+      img.style.objectPosition = '50% '+crop;
+      img.src = new URL(name+'.png',folder).href;
+      try { await img.decode(); } catch { continue; }
+      if (token !== version) return;
+      const old = current;
+      index = i;
+      current = img;
+      box.prepend(img);
+      if (old) {
+        old.style.opacity = '0';
+        setTimeout(()=>old.remove(),3100);
+      }
+      schedule();
+      return;
+    }
+    if (!current) {base.remove();box.replaceWith(wave);style.remove();}
+    else button.hidden = true;
+  }
+  function update(){
+    button.textContent = paused ? 'Play photos' : 'Pause photos';
+    if (current) {version++;schedule();}
+  }
+  button.onclick = () => {paused = !paused;update();};
+  reduced.addEventListener('change',()=>{paused=reduced.matches;update();});
+  document.addEventListener('visibilitychange',update);
+  update();
+  advance();
+})();
+</script>
 
 </body>
 </html>
