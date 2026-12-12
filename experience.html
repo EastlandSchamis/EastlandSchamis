@@ -365,6 +365,67 @@
 }
 
 </style>
+        <style>
+
+/* Experience header */
+
+.experience-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 4rem;
+}
+
+#experience .experience-header h2 {
+    margin-bottom: 0 !important;
+}
+
+/* Headshot frame */
+
+.headshot-frame {
+    flex-shrink: 0;
+    padding: 8px;
+    border: 2px solid #a4b49a;
+    border-radius: 50%;
+    background-color: #f8f5ed;
+    margin-right: 3rem;
+    box-shadow: 0 10px 25px rgba(59,87,38,0.12);
+}
+
+/* Professional headshot */
+
+.professional-headshot {
+    display: block;
+    width: 210px;
+    height: 210px;
+    object-fit: cover;
+    object-position: center 30%;
+    border-radius: 50%;
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+
+    .experience-header {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 24px;
+        margin-bottom: 3rem;
+    }
+
+    .headshot-frame {
+        margin-right: 0;
+    }
+
+    .professional-headshot {
+        width: 160px;
+        height: 160px;
+    }
+}
+
+</style>
     </head>
     <body id="page-top">
         <!-- Horizontal Navigation -->
@@ -405,7 +466,19 @@
 <main class="container-fluid p-0">
 <section class="resume-section" id="experience">
                 <div class="resume-section-content">
-             <h2 class="mb-5">Experience</h2>
+             <!-- Experience Header -->
+
+<div class="experience-header">
+
+    <h2>Experience</h2>
+
+    <div class="headshot-frame">
+        <img src="assets/img/profile.jpg"
+             alt="Eastland Schamis"
+             class="professional-headshot">
+    </div>
+
+</div>
 
 <!-- City of Philadelphia -->
 
