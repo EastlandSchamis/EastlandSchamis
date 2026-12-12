@@ -178,93 +178,61 @@
         }
     }
 </style>
-        <style>
+ <style>
 
-    /* Featured project gallery */
+.project-carousel {
+    width: 100%;
+    overflow: hidden;
+    margin: 0 auto 2rem;
+    padding: 15px 0;
+}
 
-    #projectCarousel {
-        width: 100%;
-        max-width: 1200px;
-        margin: 0 auto 1.5rem auto;
-        position: relative;
+.project-track {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    transition: transform 1.2s ease-in-out;
+}
+
+.project-track a {
+    flex: 0 0 33.333333%;
+    min-width: 0;
+    padding: 0 12px;
+    box-sizing: border-box;
+    display: block;
+}
+
+.project-track img {
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    display: block;
+    border-radius: 12px;
+    transition: transform 0.4s ease;
+}
+
+.project-track img:hover {
+    transform: scale(1.04);
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+    .project-track a {
+        flex: 0 0 100%;
     }
 
-    #projectCarousel .carousel-inner {
-        border-radius: 18px;
-        overflow: hidden;
-        background-color: #efe5d4;
+    .project-track img {
+        height: 250px;
     }
+}
 
-    /* Project images */
-
-    .project-slide {
-        display: block;
-        width: 100%;
-        height: 350px;
-        object-fit: contain;
-        object-position: center;
-        cursor: pointer;
+@media (prefers-reduced-motion: reduce) {
+    .project-track,
+    .project-track img {
+        transition: none;
     }
-
-    /* Smooth fading transition */
-
-    #projectCarousel .carousel-item {
-        transition: opacity 1.5s ease-in-out;
-    }
-
-    /* Navigation arrows */
-
-    #projectCarousel .carousel-control-prev,
-    #projectCarousel .carousel-control-next {
-        width: 8%;
-        opacity: 0.65;
-        transition: opacity 0.3s ease;
-    }
-
-    #projectCarousel .carousel-control-prev:hover,
-    #projectCarousel .carousel-control-next:hover {
-        opacity: 1;
-    }
-
-    #projectCarousel .carousel-control-prev-icon,
-    #projectCarousel .carousel-control-next-icon {
-        background-color: #3b5726;
-        border-radius: 50%;
-        background-size: 45%;
-        width: 42px;
-        height: 42px;
-        flex-shrink: 0;
-    }
-
-    /* Mobile formatting */
-
-    @media (max-width: 768px) {
-
-        .project-slide {
-            height: 230px;
-        }
-
-        #projectCarousel {
-            margin-bottom: 1rem;
-        }
-
-        #projectCarousel .carousel-control-prev,
-        #projectCarousel .carousel-control-next {
-            width: 14%;
-        }
-
-        #projectCarousel .carousel-control-prev-icon,
-        #projectCarousel .carousel-control-next-icon {
-            width: 32px;
-            height: 32px;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        #projectCarousel .carousel-item {
-            transition: none;
-        }
-    }
+}
 
 </style>
     </head>
@@ -303,83 +271,46 @@
             <!-- About-->
           <section class="resume-section" id="about" aria-labelledby="portfolio-name">
     <div class="resume-section-content">
-        <!-- Featured Project Slideshow -->
-<div id="projectCarousel"
-     class="carousel slide carousel-fade"
-     data-bs-ride="carousel"
-     data-bs-interval="5000">
+      <!-- Featured Project Slideshow -->
+<div class="project-carousel">
+    <div class="project-track" id="projectTrack">
 
-    <div class="carousel-inner">
+        <a href="projects.html">
+            <img src="assets/img/frankford-vacant-property.png"
+                 alt="Frankford Vacant Property">
+        </a>
 
-        <!-- Frankford Vacant Property -->
-        <div class="carousel-item active">
-            <a href="projects.html">
-                <img src="assets/img/frankford-vacant-property.png"
-                     class="project-slide"
-                     alt="Frankford Vacant Property Analysis">
-            </a>
-        </div>
+        <a href="projects.html">
+            <img src="assets/img/chicago-homicide-density.png"
+                 alt="Chicago Homicide Density">
+        </a>
 
-        <!-- Chicago Homicide Density -->
-        <div class="carousel-item">
-            <a href="projects.html">
-                <img src="assets/img/chicago-homicide-density.png"
-                     class="project-slide"
-                     alt="Chicago Homicide Density">
-            </a>
-        </div>
+        <a href="projects.html">
+            <img src="assets/img/miami-dade-density-block-groups.png"
+                 alt="Miami-Dade Population Density">
+        </a>
 
-        <!-- Miami-Dade Population Density -->
-        <div class="carousel-item">
-            <a href="projects.html">
-                <img src="assets/img/miami-dade-density-block-groups.png"
-                     class="project-slide"
-                     alt="Miami-Dade Population Density">
-            </a>
-        </div>
+        <a href="projects.html">
+            <img src="assets/img/frankford-walking-access.png"
+                 alt="Frankford Walking Accessibility">
+        </a>
 
-        <!-- Frankford Walking Accessibility -->
-        <div class="carousel-item">
-            <a href="projects.html">
-                <img src="assets/img/frankford-walking-access.png"
-                     class="project-slide"
-                     alt="Frankford Walking Accessibility">
-            </a>
-        </div>
+        <a href="projects.html">
+            <img src="assets/img/flint-water-risk.png"
+                 alt="Flint Water Risk">
+        </a>
 
-        <!-- Flint Water Risk -->
-        <div class="carousel-item">
-            <a href="projects.html">
-                <img src="assets/img/flint-water-risk.png"
-                     class="project-slide"
-                     alt="Flint Water Risk Analysis">
-            </a>
-        </div>
+        <a href="projects.html">
+            <img src="assets/img/chicago-airbnb-review-density.png"
+                 alt="Chicago Airbnb Density">
+        </a>
+
+        <a href="projects.html">
+            <img src="assets/img/miami-dade-density-countywide.png"
+                 alt="Miami-Dade Countywide Density">
+        </a>
 
     </div>
-
-    <!-- Previous Button -->
-    <button class="carousel-control-prev"
-            type="button"
-            data-bs-target="#projectCarousel"
-            data-bs-slide="prev">
-
-        <span class="carousel-control-prev-icon"
-              aria-hidden="true"></span>
-        <span class="visually-hidden">Previous</span>
-    </button>
-
-    <!-- Next Button -->
-    <button class="carousel-control-next"
-            type="button"
-            data-bs-target="#projectCarousel"
-            data-bs-slide="next">
-
-        <span class="carousel-control-next-icon"
-              aria-hidden="true"></span>
-        <span class="visually-hidden">Next</span>
-    </button>
-
 </div>
         <svg class="portfolio-wave" viewBox="0 0 1000 110"
              preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -425,6 +356,51 @@
 
         <!-- Bootstrap core JS-->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const track = document.getElementById("projectTrack");
+const gallery = track.parentElement;
 
+const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+);
+
+let rotating = false;
+
+function rotateProjects() {
+
+    if (rotating ||
+        reducedMotion.matches ||
+        gallery.matches(":hover") ||
+        gallery.contains(document.activeElement) ||
+        document.hidden) {
+        return;
+    }
+
+    rotating = true;
+
+    const width = track.firstElementChild
+        .getBoundingClientRect().width;
+
+    track.style.transition =
+        "transform 1.2s ease-in-out";
+
+    track.style.transform =
+        `translateX(-${width}px)`;
+
+    setTimeout(() => {
+
+        track.style.transition = "none";
+
+        track.appendChild(track.firstElementChild);
+
+        track.style.transform = "translateX(0)";
+
+        rotating = false;
+
+    }, 1250);
+}
+
+setInterval(rotateProjects, 4000);
+</script>
     </body>
 </html>
