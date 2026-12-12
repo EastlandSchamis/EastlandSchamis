@@ -178,6 +178,24 @@
         }
     }
 </style>
+        <style>
+
+html {
+    scroll-behavior: smooth;
+}
+
+article[id],
+h4[id] {
+    scroll-margin-top: 90px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+</style>
     </head>
     <body id="page-top">
         <!-- Navigation-->
@@ -216,7 +234,7 @@
     <div class="resume-section-content">
         <h2 class="mb-5" id="projects-heading">Projects</h2>
 
-    <article>
+    <article id="frankford">
     <h3 class="mb-0">Frankford Housing Site Analysis</h3>
     <div class="subheading mb-3">GIS · Community Development</div>
 
@@ -237,7 +255,9 @@
         </figcaption>
     </figure>
 
-    <h4 class="mt-4">Walking Access to Frankford Transit Center</h4>
+    <h4 class="mt-4" id="frankford-transit">
+    Walking Access to Frankford Transit Center
+</h4>
     <p>
         I used ArcGIS Pro Network Analyst to model 5-, 10-, and 15-minute
         walks to an entrance at Frankford Transit Center. I overlaid the
@@ -267,7 +287,7 @@
     </p>
 </article>
         <!-- Chicago mapping project -->
-<article class="mt-5">
+<article class="mt-5" id="chicago">
     <h3 class="mb-0">Homicide and Airbnb Review Density in Chicago</h3>
     <div class="subheading mb-3">GIS · Spatial Analysis</div>
     <p>
@@ -297,7 +317,7 @@
     </div>
 </article>
         <!-- Miami-Dade mapping project -->
-<article class="mt-5">
+<article class="mt-5" id="miami">
     <h3 class="mb-0">Population Density in Miami-Dade County</h3>
     <div class="subheading mb-3">GIS · Cartography</div>
     <p>
@@ -328,7 +348,7 @@
     </div>
 </article>
         <!-- Flint water risk mapping project -->
-<article class="mt-5">
+<article class="mt-5" id="flint">
     <h3 class="mb-0">Mapping Water Risk Criteria in Flint, Michigan</h3>
     <div class="subheading mb-3">ArcGIS Pro · Spatial Analysis</div>
     <p>
@@ -351,7 +371,9 @@
         </figcaption>
     </figure>
 </article>
-        <h4 class="subheading mt-4 mb-3">Cocktail Development and Service at Bluebird</h4>
+       <h4 class="subheading mt-4 mb-3" id="cocktails">
+    Cocktail Development and Service at Bluebird
+</h4>
 
 <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
     <figure class="col mb-0">
