@@ -457,6 +457,47 @@ h4[id] {
 }
 
 </style>
+        <style>
+
+/* Scroll reveal animation */
+
+#projects article.reveal-pending {
+    opacity: 0;
+    transform: translateY(35px);
+}
+
+#projects article.reveal-visible {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+        opacity 0.9s ease-out,
+        transform 0.9s ease-out;
+}
+
+/* Smaller movement on mobile */
+
+@media (max-width: 768px) {
+
+    #projects article.reveal-pending {
+        transform: translateY(20px);
+    }
+
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #projects article.reveal-pending,
+    #projects article.reveal-visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+}
+
+</style>
     </head>
     <body id="page-top">
         <!-- Navigation-->
@@ -732,5 +773,58 @@ h4[id] {
 </section>
 </main>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+        <script>
+
+const projectSections =
+    document.querySelectorAll("#projects article");
+
+const reducedAnimations = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+);
+
+if (
+    "IntersectionObserver" in window &&
+    !reducedAnimations.matches
+) {
+
+    const projectObserver = new IntersectionObserver(
+        (entries, observer) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.remove(
+                        "reveal-pending"
+                    );
+
+                    entry.target.classList.add(
+                        "reveal-visible"
+                    );
+
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        },
+
+        {
+            threshold: 0,
+            rootMargin: "0px 0px -60px 0px"
+        }
+    );
+
+    projectSections.forEach(section => {
+
+        section.classList.add("reveal-pending");
+
+        projectObserver.observe(section);
+
+    });
+
+}
+
+</script>
 </body>
 </html>
