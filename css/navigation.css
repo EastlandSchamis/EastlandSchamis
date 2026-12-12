@@ -116,3 +116,66 @@ body#page-top {
     padding-top: 0;
     padding-left: 0;
 }
+/* Eastland's illustrated navigation. Append after the existing CSS. */
+.portfolio-navbar {
+    --scene-opacity: .26;
+    isolation: isolate;
+    --philly: url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A//www.w3.org/2000/svg%22 viewBox%3D%220 0 640 84%22 width%3D%22640%22 height%3D%2284%22 fill%3D%22none%22 stroke%3D%22%23e55b41%22 stroke-width%3D%221.35%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M0 74H640M12 78h150m230 0h200%22/%3E%3Cg transform%3D%22translate%2835 74%29%22%3E%3Cpath d%3D%22M0 0v-22l14-8 15 8V0M0-22h29M5 0v-11h6V0m5-7h8v-5h-8ZM5-16v-3h5v3Zm12 0v-3h5v3Z%22/%3E%3C/g%3E%3Cg transform%3D%22translate%2864 74%29%22%3E%3Cpath d%3D%22M0 0v-22l14-8 15 8V0M0-22h29M5 0v-11h6V0m5-7h8v-5h-8ZM5-16v-3h5v3Zm12 0v-3h5v3Z%22/%3E%3C/g%3E%3Cg transform%3D%22translate%2893 74%29%22%3E%3Cpath d%3D%22M0 0v-22l14-8 15 8V0M0-22h29M5 0v-11h6V0m5-7h8v-5h-8ZM5-16v-3h5v3Zm12 0v-3h5v3Z%22/%3E%3C/g%3E%3Cpath d%3D%22M122 74V44h25v30m5 0V21h8V12h19V4h3v17h6v53m7 0V20h4v-4h24v4h5v54M204 16v12h14V16M235 74V39h4v-8h4l9-14 9 14h4v8h4v35M252 17V7m-13 24h26m-30 8h34m4 35V45h5v-7l10-15 10 15v7h5v29M288 23V13m
+    --colorado: url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A//www.w3.org/2000/svg%22 viewBox%3D%220 0 640 84%22 width%3D%22640%22 height%3D%2284%22 fill%3D%22none%22 stroke%3D%22%23e55b41%22 stroke-width%3D%221.35%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Ccircle cx%3D%22415%22 cy%3D%2231%22 r%3D%2219%22/%3E%3Cpath d%3D%22M0 61L73 31 96 37 142 15 187 40 213 26 235 37 284 8 303 23 319 19 361 47 397 32 412 42 478 13 499 27 513 23 571 53 610 44 640 56M112 30l30-15-11 16 13-6 10 9 1-8M250 28l17-4 17-16-6 16 9-6 8 13 8-8M319 19l-9 15 14-6 15 15M451 25l16-2 11-10-4 13 10-4 12 10M0 67Q77 39 160 56T330 54Q385 41 461 56T640 58M0 74Q89 59 170 68T344 61Q418 53 505 69T640 66M302 78Q248 72 328 68T352 59M348 79Q263 73 340 69T352 59%22/%3E%3Cg transform%3D%22translate%2850 72%29%22%3E%3Cpath d%3D%22M0 0v-25m0 0l-5 10h3l-6 8h4l-6 5h20L4-7h4l-6-8h3Z%22/%3E%3C/g%3E%3Cg transform%3D%22translate%2869 72%29%22%3E%3Cpath d%3D%22M0 0v-25m0 0l-5 10h3l-6 8h4l-6 5h20L4-7h4l-6-8h3Z%2
+    --riviera: url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A//www.w3.org/2000/svg%22 viewBox%3D%220 0 640 84%22 width%3D%22640%22 height%3D%2284%22 fill%3D%22none%22 stroke%3D%22%23e55b41%22 stroke-width%3D%221.35%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M0 62Q45 54 74 38T144 33L177 46M240 56Q301 25 362 41T438 35Q502 2 551 33T640 42M0 66H640M10 71H89m23 5h51m100-4h84m52 4h94m13-5h115M324 65l-6-5h56l-9 5M347 60V16l-25 40h25m4-31 17 30h-17ZM391 66l-4-4h23l-4 4m-10-5V43l-7 16h7%22/%3E%3Cg transform%3D%22translate%28445 65%29%22%3E%3Cpath d%3D%22M0 0v-22l14-8 15 8V0M0-22h29M5 0v-11h6V0m5-7h8v-5h-8ZM5-16v-3h5v3Zm12 0v-3h5v3Z%22/%3E%3C/g%3E%3Cg transform%3D%22translate%28474 65%29%22%3E%3Cpath d%3D%22M0 0v-22l14-8 15 8V0M0-22h29M5 0v-11h6V0m5-7h8v-5h-8ZM5-16v-3h5v3Zm12 0v-3h5v3Z%22/%3E%3C/g%3E%3Cg transform%3D%22translate%28503 65%29%22%3E%3Cpath d%3D%22M0 0v-22l14-8 15 8V0M0-22h29M5 0v-11h6V0m5-7h8v-5h-8ZM5-16v-3h5v3Zm12 0v-3h5v3Z%22/%3E%3C/g%3E%3Cg
+    --phoenixville: url("data:image/svg+xml,%3Csvg xmlns%3D%22http%3A//www.w3.org/2000/svg%22 viewBox%3D%220 0 640 84%22 width%3D%22640%22 height%3D%2284%22 fill%3D%22none%22 stroke%3D%22%23e55b41%22 stroke-width%3D%221.35%22 stroke-linecap%3D%22round%22 stroke-linejoin%3D%22round%22%3E%3Cpath d%3D%22M0 74H640M12 78h150m230 0h200%22/%3E%3Cg transform%3D%22translate%2820 74%29%22%3E%3Cpath d%3D%22M0 0v-22l14-8 15 8V0M0-22h29M5 0v-11h6V0m5-7h8v-5h-8ZM5-16v-3h5v3Zm12 0v-3h5v3Z%22/%3E%3C/g%3E%3Cg transform%3D%22translate%2849 74%29%22%3E%3Cpath d%3D%22M0 0v-22l14-8 15 8V0M0-22h29M5 0v-11h6V0m5-7h8v-5h-8ZM5-16v-3h5v3Zm12 0v-3h5v3Z%22/%3E%3C/g%3E%3Cg transform%3D%22translate%2878 74%29%22%3E%3Cpath d%3D%22M0 0v-22l14-8 15 8V0M0-22h29M5 0v-11h6V0m5-7h8v-5h-8ZM5-16v-3h5v3Zm12 0v-3h5v3Z%22/%3E%3C/g%3E%3Cg transform%3D%22translate%28107 74%29%22%3E%3Cpath d%3D%22M0 0v-22l14-8 15 8V0M0-22h29M5 0v-11h6V0m5-7h8v-5h-8ZM5-16v-3h5v3Zm12 0v-3h5v3Z%22/%3E%3C/g%3E%3Cg transform%3D%22translate%28136 74%29
+}
+.portfolio-navbar::before,
+.portfolio-navbar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--philly) no-repeat 18% center / auto 97%;
+    opacity: var(--scene-opacity);
+    -webkit-mask-image: linear-gradient(90deg, transparent 6%, black 14%, black 52%, transparent 83%);
+    mask-image: linear-gradient(90deg, transparent 6%, black 14%, black 52%, transparent 83%);
+}
+.portfolio-navbar::after { background-image: var(--colorado); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+    .portfolio-navbar::before {
+        animation: es-land 48s linear infinite, es-fade 24s linear infinite;
+    }
+    .portfolio-navbar::after {
+        animation: es-coast 48s linear infinite, es-fade 24s linear -12s infinite;
+    }
+}
+@keyframes es-land {
+    0%, 35% { background-image: var(--philly); }
+    36%, 85% { background-image: var(--riviera); }
+    86%, 100% { background-image: var(--philly); }
+}
+@keyframes es-coast {
+    0%, 60% { background-image: var(--colorado); }
+    61%, 99% { background-image: var(--phoenixville); }
+    100% { background-image: var(--colorado); }
+}
+@keyframes es-fade {
+    0%, 37.5%, 100% { opacity: var(--scene-opacity); }
+    50%, 87.5% { opacity: 0; }
+}
+@media (max-width: 1050px) {
+    .portfolio-navbar::before, .portfolio-navbar::after {
+        background-position: 36% center;
+        background-size: 76% auto;
+    }
+    .portfolio-navbar { --scene-opacity: .19; }
+}
+@media (max-width: 768px) {
+    .portfolio-navbar::before, .portfolio-navbar::after {
+        bottom: auto;
+        height: 72px;
+        background-position: center;
+        background-size: 100% auto;
+        -webkit-mask-image: linear-gradient(90deg,black 37%,transparent 47%,transparent 53%,black 63%);
+        mask-image: linear-gradient(90deg,black 37%,transparent 47%,transparent 53%,black 63%);
+    }
+    .portfolio-navbar { --scene-opacity: .31; }
+}
+
