@@ -1,0 +1,118 @@
+/* Horizontal Navigation */
+
+.portfolio-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 4%;
+    background-color: #efe5d4;
+    border-bottom: 1px solid #a4b49a;
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+}
+
+/* Personal Monogram */
+
+.nav-monogram {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: 2.8rem;
+    font-weight: 400;
+    letter-spacing: -2px;
+    color: #283d1b;
+    text-decoration: none;
+    line-height: 1;
+}
+
+.nav-monogram:hover {
+    color: #7c9d54;
+}
+
+/* Navigation Links */
+
+.portfolio-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.portfolio-nav-links a {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #3b5726;
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Animated Underline */
+
+.portfolio-nav-links a:not(.nav-contact)::after {
+    content: "";
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #7c9d54;
+    transition: width 0.3s ease;
+}
+
+.portfolio-nav-links a:hover::after,
+.portfolio-nav-links a.current-page::after {
+    width: 100%;
+}
+
+.portfolio-nav-links a:hover {
+    color: #66834b;
+}
+
+/* Contact Button */
+
+.portfolio-nav-links .nav-contact {
+    background-color: #3b5726;
+    color: #f8f5ed;
+    padding: 11px 23px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.portfolio-nav-links .nav-contact:hover {
+    background-color: #66834b;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Mobile Navigation */
+
+@media (max-width: 768px) {
+
+    .portfolio-navbar {
+        flex-direction: column;
+        gap: 16px;
+        padding: 15px;
+    }
+
+    .portfolio-nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 18px;
+    }
+
+    .portfolio-nav-links a {
+        font-size: 0.85rem;
+    }
+
+    .nav-monogram {
+        font-size: 2.2rem;
+    }
+
+    .portfolio-nav-links .nav-contact {
+        padding: 8px 16px;
+    }
+
+}
+body#page-top {
+    padding-top: 0;
+    padding-left: 0;
+}
