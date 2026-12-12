@@ -175,3 +175,16 @@ body#page-top { padding-top: 0; padding-left: 0; }
     }
     .portfolio-navbar { --scene-opacity: .31; }
 }
+/* Riviera Background */
+
+html,
+body#page-top,
+.portfolio-navbar,
+.resume-section,
+.resume-section-content {
+    background-color: #cce5ff !important;
+}
+
+.portfolio-navbar {
+    border-bottom: 1px solid #8bb4d9;
+}
