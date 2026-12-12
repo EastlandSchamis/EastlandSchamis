@@ -288,14 +288,12 @@
 }
 
 .philly-skyline {
-    position: absolute;
-    right: 0;
-    top: 0;
-    width: 55%;
+    position: relative;
+    width: 100%;
     color: #66834b;
-    opacity: 0.35;
+    opacity: 0.55;
     pointer-events: none;
-    z-index: 0;
+    align-self: center;
 }
 
 .philly-skyline svg {
@@ -449,6 +447,181 @@
 }
 
 </style>
+        <style>
+
+/* Homepage introduction */
+
+.homepage-intro {
+    display: grid;
+    grid-template-columns: 37% 60%;
+    gap: 3%;
+    align-items: center;
+    margin-top: 1.5rem;
+    margin-bottom: 3.5rem;
+}
+
+.intro-text {
+    max-width: 520px;
+}
+
+.intro-text p {
+    color: #38472e;
+    font-size: 1.08rem;
+    line-height: 1.85;
+    margin-bottom: 1rem;
+}
+
+.intro-link {
+    display: inline-block;
+    color: #3b5726;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid #7c9d54;
+    padding-bottom: 4px;
+    transition: all 0.3s ease;
+}
+
+.intro-link:hover {
+    color: #66834b;
+    transform: translateX(5px);
+}
+
+/* Areas of interest */
+
+.interest-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin: 3rem 0;
+}
+
+/* Individual cards */
+
+#about .interest-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background-color: #f8f5ed;
+    border: 1px solid #c7d0b5;
+    border-radius: 20px;
+    padding: 32px;
+    color: #3b5726;
+    text-decoration: none;
+    box-shadow: 0 5px 15px rgba(59,87,38,0.05);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        background-color 0.35s ease;
+}
+
+/* Hover effect */
+
+#about .interest-card:hover {
+    transform: translateY(-8px);
+    background-color: #e7edd9;
+    box-shadow: 0 14px 28px rgba(59,87,38,0.13);
+    border-color: #8eae5d;
+}
+
+/* Circular icons */
+
+.interest-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background-color: #dce8c5;
+    color: #3b5726;
+    font-size: 1.5rem;
+    margin-bottom: 22px;
+    transition: all 0.35s ease;
+}
+
+.interest-card:hover .interest-icon {
+    background-color: #3b5726;
+    color: #f8f5ed;
+}
+
+/* Card headings */
+
+#about .interest-card h3 {
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: 2rem;
+    font-weight: 400;
+    color: #283d1b;
+    text-transform: none;
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
+}
+
+/* Card descriptions */
+
+#about .interest-card p {
+    color: #566b42;
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-bottom: 22px;
+}
+
+/* Card links */
+
+.interest-link {
+    margin-top: auto;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #3b5726;
+}
+
+/* Tablet and mobile layout */
+
+@media (max-width: 992px) {
+
+    .homepage-intro {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .intro-text {
+        max-width: 100%;
+    }
+
+    .homepage-intro .philly-skyline {
+        width: 100%;
+        opacity: 0.5;
+        margin: 1rem auto;
+    }
+
+    .interest-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    #about .interest-card {
+        padding: 25px;
+    }
+
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    #about .interest-card,
+    .interest-icon,
+    .intro-link {
+        transition: none;
+    }
+
+    #about .interest-card:hover,
+    .intro-link:hover {
+        transform: none;
+    }
+}
+
+</style>
     </head>
     <body id="page-top">
         <!-- Navigation-->
@@ -511,6 +684,35 @@
         <h1 class="portfolio-name" id="portfolio-name">Eastland Schamis</h1>
         <p class="portfolio-focus">GIS &amp; Community Development</p>
         <p class="portfolio-affiliation">Undergraduate Student at Temple University</p>
+        <!-- Professional Introduction -->
+
+<div class="homepage-intro">
+
+    <div class="intro-text">
+
+        <p>
+            Current Undergraduate Student interested 
+            in visualizing how geography, demographics
+            and the built environment shape our lives.
+        </p>
+
+        <p>
+            After several years in the service industry, 
+            brief periods living in France and Colorado
+            reignited my interest in how geography and urban
+            policy affects communities, ultimately regearing me
+            toward going back to school to focus on spatial 
+            analysis and community development. Using GIS, 
+            demographic research, I attempt to ask and 
+            answer questions on housing, transit, environmental 
+            changes, and demography.
+        </p>
+
+        <a href="experience.html" class="intro-link">
+            Explore my work experience ↗
+        </a>
+
+    </div>
         <!-- Philadelphia Skyline -->
 
 <div class="philly-skyline" aria-hidden="true">
@@ -647,6 +849,8 @@
 </svg>
 
 </div>
+    </div>
+<!-- End Professional Introduction -->
    <!-- Featured Project Slideshow -->
 <div class="project-carousel">
     <div class="project-track" id="projectTrack">
