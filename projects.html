@@ -287,6 +287,51 @@ h4[id] {
 }
 
 </style>
+        <style>
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 1rem;
+    margin-bottom: 1.8rem;
+}
+
+.project-tag {
+    display: inline-flex;
+    align-items: center;
+    background-color: #e0e9cf;
+    color: #3b5726;
+    border: 1px solid #a4b49a;
+    border-radius: 50px;
+    padding: 7px 16px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all 0.25s ease;
+}
+
+.project-tag:hover {
+    background-color: #3b5726;
+    color: #f8f5ed;
+    border-color: #3b5726;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+
+    .project-tag {
+        font-size: 0.75rem;
+        padding: 6px 12px;
+    }
+
+    .project-tags {
+        gap: 7px;
+    }
+
+}
+
+</style>
     </head>
     <body id="page-top">
         <!-- Navigation-->
@@ -327,6 +372,14 @@ h4[id] {
 
     <article id="frankford">
     <h3 class="mb-0">Frankford Housing Site Analysis</h3>
+        <div class="project-tags">
+    <span class="project-tag">ArcGIS Pro</span>
+    <span class="project-tag">Network Analysis</span>
+    <span class="project-tag">Land Use</span>
+    <span class="project-tag">Transit Accessibility</span>
+    <span class="project-tag">Housing Policy</span>
+    <span class="project-tag">Web Mapping</span>
+</div>
     <div class="subheading mb-3">GIS · Community Development</div>
 
     <p>
@@ -380,6 +433,13 @@ h4[id] {
         <!-- Chicago mapping project -->
 <article class="mt-5" id="chicago">
     <h3 class="mb-0">Homicide and Airbnb Review Density in Chicago</h3>
+    <div class="project-tags">
+    <span class="project-tag">ArcGIS Pro</span>
+    <span class="project-tag">Spatial Analysis</span>
+    <span class="project-tag">Density Mapping</span>
+    <span class="project-tag">Choropleth Mapping</span>
+    <span class="project-tag">Urban Data</span>
+</div>
     <div class="subheading mb-3">GIS · Spatial Analysis</div>
     <p>
         Mapped homicides and Airbnb reviews by Chicago police district.
@@ -410,6 +470,14 @@ h4[id] {
         <!-- Miami-Dade mapping project -->
 <article class="mt-5" id="miami">
     <h3 class="mb-0">Population Density in Miami-Dade County</h3>
+    <div class="project-tags">
+    <span class="project-tag">ArcGIS Pro</span>
+    <span class="project-tag">Demographic Analysis</span>
+    <span class="project-tag">Census Data</span>
+    <span class="project-tag">Choropleth Mapping</span>
+    <span class="project-tag">MAUP</span>
+    <span class="project-tag">Spatial Aggregation</span>
+</div>
     <div class="subheading mb-3">GIS · Cartography</div>
     <p>
         Used GIS population data to map density in Miami-Dade County, Florida, using
@@ -441,6 +509,13 @@ h4[id] {
         <!-- Flint water risk mapping project -->
 <article class="mt-5" id="flint">
     <h3 class="mb-0">Mapping Water Risk Criteria in Flint, Michigan</h3>
+    <div class="project-tags">
+    <span class="project-tag">ArcGIS Pro</span>
+    <span class="project-tag">Buffer Analysis</span>
+    <span class="project-tag">Spatial Overlay</span>
+    <span class="project-tag">Environmental Planning</span>
+    <span class="project-tag">Proximity Analysis</span>
+</div>
     <div class="subheading mb-3">ArcGIS Pro · Spatial Analysis</div>
     <p>
         I used ArcGIS Pro to find areas in Flint that met three proximity
@@ -465,7 +540,13 @@ h4[id] {
        <h4 class="subheading mt-4 mb-3" id="cocktails">
     Cocktail Development and Service at Bluebird
 </h4>
-
+        <div class="project-tags">
+    <span class="project-tag">Research & Development</span>
+    <span class="project-tag">Recipe Development</span>
+    <span class="project-tag">Event Coordination</span>
+    <span class="project-tag">Hospitality</span>
+    <span class="project-tag">Creative Direction</span>
+</div>
 <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3">
     <figure class="col mb-0">
         <a href="assets/img/IMG_1129(1).jpeg">
