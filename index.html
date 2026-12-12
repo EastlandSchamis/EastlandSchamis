@@ -283,23 +283,47 @@
 </style>
         <style>
 
-body#page-top {
+#about .resume-section-content {
     position: relative;
-    isolation: isolate;
 }
 
-body#page-top::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
+.philly-skyline {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 55%;
+    color: #66834b;
+    opacity: 0.35;
     pointer-events: none;
+    z-index: 0;
+}
 
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800' viewBox='0 0 800 800'%3E%3Cg fill='none' stroke='%237c9d54' stroke-width='1.2'%3E%3Cpath d='M-50 180 Q120 20 280 160 T600 150 T950 100'/%3E%3Cpath d='M-50 200 Q120 40 280 180 T600 170 T950 120'/%3E%3Cpath d='M-50 220 Q120 60 280 200 T600 190 T950 140'/%3E%3Cpath d='M-50 240 Q120 80 280 220 T600 210 T950 160'/%3E%3Cpath d='M-50 260 Q120 100 280 240 T600 230 T950 180'/%3E%3Cpath d='M-50 280 Q120 120 280 260 T600 250 T950 200'/%3E%3Cpath d='M-50 300 Q120 140 280 280 T600 270 T950 220'/%3E%3Cpath d='M-50 320 Q120 160 280 300 T600 290 T950 240'/%3E%3C/g%3E%3C/svg%3E");
+.philly-skyline svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
 
-    background-size: 800px 800px;
-    background-repeat: repeat;
-    opacity: 0.12;
+/* Keep text above the skyline */
+
+.portfolio-name,
+.portfolio-focus,
+.portfolio-affiliation {
+    position: relative;
+    z-index: 1;
+}
+
+/* Tablet and mobile layout */
+
+@media (max-width: 992px) {
+
+    .philly-skyline {
+        position: relative;
+        width: 100%;
+        margin: 1.5rem auto 0;
+        opacity: 0.35;
+    }
+
 }
 
 </style>
@@ -365,6 +389,142 @@ body#page-top::before {
         <h1 class="portfolio-name" id="portfolio-name">Eastland Schamis</h1>
         <p class="portfolio-focus">GIS &amp; Community Development</p>
         <p class="portfolio-affiliation">Undergraduate Student at Temple University</p>
+        <!-- Philadelphia Skyline -->
+
+<div class="philly-skyline" aria-hidden="true">
+
+<svg viewBox="0 0 1200 300"
+     xmlns="http://www.w3.org/2000/svg"
+     fill="none"
+     stroke="currentColor"
+     stroke-width="2"
+     stroke-linejoin="round"
+     stroke-linecap="round">
+
+    <!-- Western buildings -->
+
+    <path d="M0 270 H35 V235 H65 V218 H95
+             V250 H115 V190 H150 V270"/>
+
+    <path d="M125 205 H140 M125 215 H140
+             M125 225 H140 M125 235 H140"/>
+
+    <!-- Comcast Technology Center -->
+
+    <path d="M165 270 V85 H175 V60 H205
+             V35 H215 V12 H220 V85 H230 V270"/>
+
+    <path d="M175 85 V255 M185 85 V255
+             M195 85 V255 M205 85 V255
+             M215 85 V255"/>
+
+    <path d="M165 105 H230 M165 135 H230
+             M165 165 H230 M165 195 H230"/>
+
+    <!-- Comcast Center -->
+
+    <path d="M245 270 V78 H260 V65 H305
+             V78 H320 V270"/>
+
+    <path d="M260 78 V240 M305 78 V240
+             M270 65 V100 H295 V65"/>
+
+    <path d="M245 115 H320 M245 145 H320
+             M245 175 H320 M245 205 H320"/>
+
+    <!-- One Liberty Place -->
+
+    <path d="M345 270 V145 H352 V120
+             L365 100 V85 L380 60
+             L395 85 V100 L408 120
+             V145 H415 V270"/>
+
+    <path d="M380 60 V30
+             M352 120 H408
+             M365 100 H395
+             M345 145 H415
+             M360 145 V255
+             M380 145 V255
+             M400 145 V255"/>
+
+    <!-- Two Liberty Place -->
+
+    <path d="M430 270 V165 H438 V140
+             L450 120 V105 L465 82
+             L480 105 V120 L492 140
+             V165 H500 V270"/>
+
+    <path d="M465 82 V65
+             M438 140 H492
+             M450 120 H480
+             M445 165 V255
+             M465 165 V255
+             M485 165 V255"/>
+
+    <!-- Center City buildings -->
+
+    <path d="M500 245 H520 V175 H555
+             V220 H575 V195 H605 V270"/>
+
+    <path d="M530 185 H545 M530 195 H545
+             M530 205 H545 M530 215 H545"/>
+
+    <!-- Philadelphia City Hall -->
+
+    <path d="M620 270 V225 H645 V205
+             H665 V175 H670 V150
+             L680 135 L690 150 V175
+             H695 V205 H715 V225
+             H740 V270"/>
+
+    <path d="M680 135 V117
+             M675 120 H685
+             M665 175 H695
+             M645 205 H715"/>
+
+    <circle cx="680" cy="190" r="9"/>
+
+    <path d="M680 184 V190 L685 193"/>
+
+    <!-- Old City -->
+
+    <path d="M740 270 H755 V235 H775
+             V215 H795 V245 H815
+             V225 H835 V270"/>
+
+    <!-- Benjamin Franklin Bridge -->
+
+    <path d="M835 270 H860 V170 H872
+             V160 H884 V270"/>
+
+    <path d="M1060 270 V170 H1072
+             V160 H1084 V270"/>
+
+    <path d="M800 250 Q845 230 860 170
+             M884 170 Q972 300 1060 170
+             M1084 170 Q1120 235 1200 250"/>
+
+    <path d="M800 250 H1200
+             M800 257 H1200"/>
+
+    <path d="M900 192 V250
+             M920 212 V250
+             M940 226 V250
+             M960 234 V250
+             M980 234 V250
+             M1000 228 V250
+             M1020 216 V250
+             M1040 196 V250"/>
+
+    <!-- Ground and river -->
+
+    <path d="M0 270 H1200"/>
+    <path d="M825 280 H945 M970 280 H1150
+             M880 290 H1020 M1050 290 H1190"/>
+
+</svg>
+
+</div>
    <!-- Featured Project Slideshow -->
 <div class="project-carousel">
     <div class="project-track" id="projectTrack">
