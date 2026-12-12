@@ -196,6 +196,97 @@ h4[id] {
 }
 
 </style>
+        <style>
+
+/* Automatic project numbering */
+
+#projects {
+    counter-reset: project-number;
+}
+
+/* Individual project sections */
+
+#projects article {
+    counter-increment: project-number;
+    position: relative;
+    padding-top: 3rem;
+    padding-bottom: 4rem;
+    margin-top: 2rem !important;
+    border-top: 2px solid #a4b49a;
+}
+
+/* Oversized project numbers */
+
+#projects article::before {
+    content: counter(project-number, decimal-leading-zero);
+    display: block;
+    font-family: "Instrument Serif", Georgia, serif;
+    font-size: 7rem;
+    font-weight: 400;
+    line-height: 1;
+    color: #a4b49a;
+    margin-bottom: 1rem;
+    letter-spacing: -4px;
+}
+
+/* Project titles */
+
+#projects article h3 {
+    color: #3b5726;
+    font-size: clamp(2rem, 3.5vw, 3.5rem);
+    line-height: 1.1;
+    margin-bottom: 1rem !important;
+}
+
+/* Project descriptions */
+
+#projects article p {
+    line-height: 1.8;
+    max-width: 850px;
+}
+
+/* Map image styling */
+
+#projects article img {
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(59,87,38,0.12);
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease;
+}
+
+/* Image hover effect */
+
+#projects article img:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 14px 32px rgba(59,87,38,0.22);
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+
+    #projects article::before {
+        font-size: 5rem;
+    }
+
+    #projects article {
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #projects article img {
+        transition: none;
+    }
+
+    #projects article img:hover {
+        transform: none;
+    }
+}
+
+</style>
     </head>
     <body id="page-top">
         <!-- Navigation-->
