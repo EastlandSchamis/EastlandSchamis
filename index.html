@@ -1010,7 +1010,14 @@ L.tileLayer(
 ).addTo(projectMap);
 
 const projects = [
-
+    {
+        name: "Nice, France",
+        coordinates: [43.7102, 7.2620],
+        title: "Côte d'Azur Housing/Transit Affordability Calculator",
+        description: "An interactive analysis of housing affordability, regional rail accessibility and commuting across the French Riviera.",
+        image: "riviera-preview.svg",
+        link: "projects.html#riviera"
+    },
     {
         name: "Philadelphia, PA",
         coordinates: [40.022, -75.077],
@@ -1055,7 +1062,7 @@ projects.forEach(project => {
         project.coordinates,
         {
             radius: 10,
-            fillColor: project.name === "Philadelphia, PA"
+            fillColor: ["Philadelphia, PA", "Nice, France"].includes(project.name)
     ? "#3b5726"
     : "#b48b48",
             color: "#ffffff",
@@ -1098,15 +1105,13 @@ ${project.name === "Philadelphia, PA" ? `
     </a>
 ` : ""}
 
-${project.name === "Philadelphia, PA" ? `
+${project.name === "Nice, France" ? `
     <hr>
 
-    <a href="frankford-map.html"
+    <a href="riviera.html"
        style="color:#3b5726;
               font-weight:bold;">
-
         Launch Interactive Map ↗
-
     </a>
 ` : ""}
 
@@ -1124,7 +1129,7 @@ ${project.name === "Philadelphia, PA" ? `
     marker.on("mouseout", function() {
         this.setRadius(10);
        this.setStyle({
-    fillColor: project.name === "Philadelphia, PA"
+    fillColor: ["Philadelphia, PA", "Nice, France"].includes(project.name)
         ? "#3b5726"
         : "#b48b48"
 });
